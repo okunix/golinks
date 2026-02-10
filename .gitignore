@@ -1,4 +1,4 @@
 bin/
 golinks.db
-seed.db
+seed.sql
 .env
