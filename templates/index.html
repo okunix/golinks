@@ -1,0 +1,55 @@
+{{ define "title" }}go_links{{ end }} 
+
+{{ define "body" }}
+<h2>Add Link</h2>
+<form method="POST" action="/" id="add-link-form">
+  <label for="name">Name*</label>
+  <input type="text" name="name" />
+  <label for="address">Address*</label>
+  <input type="text" name="address" />
+  <label for="slug">Slug*</label>
+  <input type="text" name="slug" />
+  <button type="submit">Add Link</button>
+</form>
+<h2>Links</h2>
+<h3>total: {{ .Total }}</h3>
+<div id="page-selector">
+  {{ if ge (sub .Offset .Limit) 0 }}
+  <a href="/?limit={{- .Limit -}}&offset={{- sub .Offset .Limit -}}">Previous</a>
+  {{ end }}
+  {{ if lt (add .Offset .Limit) .Total }}
+  <a href="/?limit={{- .Limit -}}&offset={{- add .Offset .Limit -}}">Next</a>
+  {{ end }}
+</div>
+<table id="links-table">
+  <tr>
+    <th>ID</th>
+    <th>Link</th>
+    <th>Visits</th>
+    <th>Latest Visit</th>
+  </tr>
+  {{ range $k, $v := .Links }}
+  <tr>
+    <td><a href="/insights/{{ $v.Id}}">{{ $v.Id }}</a></td>
+    <td class="td-link">
+      <a
+        href="{{ $.Hostname }}/{{ $v.Slug }}"
+        title="{{ $v.Name }}"
+        target="_blank"
+        >{{ $v.Name | abbrev 30 }}</a
+      >
+      <button
+        onclick="navigator.clipboard.writeText('{{ $.Hostname }}/{{ $v.Slug }}');"
+      >
+        copy
+      </button>
+    </td>
+    <td>{{ $v.Visits }}</td>
+    <td>
+      {{ if $v.LatestVisit }}{{ $v.LatestVisit | date "2 Jan 2006 15:04" }}{{ else }}not visited yet{{ end }}
+    </td>
+  </tr>
+  {{ end }}
+</table>
+
+{{ end }}

@@ -1,0 +1,4 @@
+bin/
+golinks.db
+seed.db
+.env

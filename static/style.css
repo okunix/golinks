@@ -1,0 +1,47 @@
+body {
+    max-width: 800px;
+    margin: 0 auto;
+    font-family: sans-serif;
+    background-color: #eee;
+}
+
+.container {
+    background-color: #fff;
+    height: 100vh;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 0 15px;
+}
+
+footer {
+    margin-top: auto;
+}
+
+#links-table {
+    width: 100%;
+}
+
+#links-table tr {
+    text-align: left;
+}
+
+.td-link {
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+}
+
+#add-link-form {
+    display: flex;
+    justify-content: space-between;
+    gap: 5px;
+    flex-direction: column;
+    max-width: 300px;
+}
+
+#page-selector {
+    margin: 10px 0;
+    display: flex;
+    gap: 15px;
+}
